@@ -16,7 +16,7 @@
 
 <div class="card mt-3 border-azure">
     <div class="card-header bg-azure text-white">
-        🔵 Productos con sobrestock ({{ items|length }}) · {{ total_exceso }} unidades en exceso
+        🔵 Productos con sobrestock ({{ total }}) · {{ total_exceso }} unidades en exceso
     </div>
     {% if items %}
     <div class="table-responsive">
@@ -49,6 +49,26 @@
             </tbody>
         </table>
     </div>
+    {% if page_obj.has_other_pages %}
+    <div class="card-footer d-flex flex-wrap gap-2 align-items-center">
+        <p class="m-0 text-muted">
+            Mostrando {{ page_obj.start_index }} a {{ page_obj.end_index }} de {{ total }} productos
+        </p>
+        <nav class="ms-auto" aria-label="Paginación de productos con sobrestock">
+            <ul class="pagination m-0">
+                {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?pagina=1">Primera</a></li>
+                <li class="page-item"><a class="page-link" href="?pagina={{ page_obj.previous_page_number }}">Anterior</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link" aria-current="page">{{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span></li>
+                {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?pagina={{ page_obj.next_page_number }}">Siguiente</a></li>
+                <li class="page-item"><a class="page-link" href="?pagina={{ page_obj.paginator.num_pages }}">Última</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+    {% endif %}
     {% else %}
     <div class="card-body text-muted">No hay productos con sobrestock en esta tienda.</div>
     {% endif %}

@@ -9,6 +9,7 @@ from nucleo.services.inventario import (
 
 class InventarioView(TiendaRequeridaMixin, TemplateView):
     template_name = 'inventario.html'
+    paginate_by = 15
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
@@ -26,6 +27,7 @@ class InventarioView(TiendaRequeridaMixin, TemplateView):
             q=q or None,
             orden=orden,
             pagina=pagina,
+            por_pagina=self.paginate_by,
         )
 
         ctx.update(data)

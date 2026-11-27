@@ -18,15 +18,6 @@
     </div>
 </div>
 
-{% if messages %}
-    {% for message in messages %}
-        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible mt-3">
-            {{ message }}
-            <a class="btn-close" data-bs-dismiss="alert"></a>
-        </div>
-    {% endfor %}
-{% endif %}
-
 <div class="card mt-3">
     <div class="card-body">
         <div class="row">
@@ -42,8 +33,9 @@
                         {% if pedido.estatus == 'PE' %}bg-warning text-dark
                         {% elif pedido.estatus == 'AP' %}bg-yellow text-dark
                         {% elif pedido.estatus == 'DE' %}bg-azure text-white
-                        {% elif pedido.estatus == 'RE' %}bg-success
-                        {% elif pedido.estatus == 'CA' or pedido.estatus == 'RC' %}bg-danger
+                        {% elif pedido.estatus == 'RE' %}bg-success text-white
+                        {% elif pedido.estatus == 'CA' or pedido.estatus == 'RC' %}bg-danger text-white
+                        {% else %}bg-secondary text-white
                         {% endif %}">
                         {{ pedido.get_estatus_display }}
                     </span>

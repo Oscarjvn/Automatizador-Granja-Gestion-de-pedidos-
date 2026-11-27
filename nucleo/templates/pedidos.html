@@ -42,12 +42,18 @@
                 <td>
                     {% if pedido.estatus == 'PE' %}
                         <span class="badge bg-warning text-dark">{{ pedido.get_estatus_display }}</span>
-                    {% elif pedido.estatus == 'PROCESANDO' %}
-                        <span class="badge bg-primary">{{ pedido.get_estatus_display }}</span>
                     {% elif pedido.estatus == 'AP' %}
-                        <span class="badge bg-success">{{ pedido.get_estatus_display }}</span>
+                        <span class="badge bg-yellow text-dark">{{ pedido.get_estatus_display }}</span>
+                    {% elif pedido.estatus == 'DE' %}
+                        <span class="badge bg-azure text-white">{{ pedido.get_estatus_display }}</span>
+                    {% elif pedido.estatus == 'RC' %}
+                        <span class="badge bg-danger text-white">{{ pedido.get_estatus_display }}</span>
+                    {% elif pedido.estatus == 'RE' %}
+                        <span class="badge bg-success text-white">{{ pedido.get_estatus_display }}</span>
                     {% elif pedido.estatus == 'CA' %}
-                        <span class="badge bg-danger">{{ pedido.get_estatus_display }}</span>
+                        <span class="badge bg-danger text-white">{{ pedido.get_estatus_display }}</span>
+                    {% else %}
+                        <span class="badge bg-secondary text-white">{{ pedido.get_estatus_display }}</span>
                     {% endif %}
                 </td>
 

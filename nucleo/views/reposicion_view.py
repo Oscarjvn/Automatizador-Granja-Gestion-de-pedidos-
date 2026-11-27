@@ -7,6 +7,7 @@ from nucleo.mixin import TiendaRequeridaMixin
 from nucleo.permisos import tiene_permiso
 from nucleo.models import Pedido, Producto
 from nucleo.services.pedidos import generar_pedido_sugerido
+from nucleo.services.odoo_picking import OdooIntegracionError, enviar_pick_a_odoo
 from nucleo.services.reposicion import (productos_a_reponer, listar_cuadrantes, productos_a_reponer_de_cuadrante)
 
 
@@ -68,7 +69,21 @@ class ReposicionView(TiendaRequeridaMixin, TemplateView):
         pedido = generar_pedido_sugerido(self.tienda, request.user, items)
 
         if pedido:
-            messages.success(request, f"Pedido #{pedido.pk} creado exitosamente.")
+            try:
+                info_odoo = enviar_pick_a_odoo(pedido)
+                if info_odoo:
+                    messages.success(
+                        request,
+                        f"Pedido #{pedido.pk} creado exitosamente y enviado a Odoo: "
+                        f"{info_odoo['name']} (Origen: {info_odoo['origin']})."
+                    )
+                else:
+                    messages.success(request, f"Pedido #{pedido.pk} creado exitosamente.")
+            except OdooIntegracionError as exc:
+                messages.warning(
+                    request,
+                    f"Pedido #{pedido.pk} creado en el sistema, pero no se pudo generar el PICK en Odoo: {exc}"
+                )
             return redirect('pedido_detalle', pk=pedido.pk)
 
         messages.error(request, "No se pudo crear el pedido.")
