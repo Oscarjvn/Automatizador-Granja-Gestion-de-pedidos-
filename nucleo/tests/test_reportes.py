@@ -40,3 +40,8 @@ class ReportesConDatosTests(TestCase):
         hoy = date.today()
         self.assertTrue(serie_semanal(self.tienda, hoy - timedelta(days=40), hoy))
         self.assertTrue(serie_mensual(self.tienda, hoy - timedelta(days=40), hoy))
+
+    def test_comparativa_ignora_fechas_extremas_sin_desbordar(self):
+        url = f"{reverse('reportes_comparativa')}?p2_desde=0001-01-01"
+        resp = self.client.get(url)
+        self.assertEqual(resp.status_code, 200)

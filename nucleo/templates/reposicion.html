@@ -15,15 +15,6 @@
     </div>
 </div>
 
-{% if messages %}
-    {% for message in messages %}
-        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible mt-3">
-            {{ message }}
-            <a class="btn-close" data-bs-dismiss="alert"></a>
-        </div>
-    {% endfor %}
-{% endif %}
-
 <div class="row mt-3">
     <!-- COLUMNA IZQUIERDA: Lista de cuadrantes -->
     <div class="col-lg-3">

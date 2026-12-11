@@ -3,13 +3,15 @@ from datetime import date
 from decimal import Decimal
 
 from django.test import TestCase
+from django.urls import reverse
 
+from nucleo.models import Usuario
 from nucleo.services.reposicion import (
     actualizar_analisis, calcular_parametros, listar_cuadrantes,
     productos_a_reponer, productos_con_sobrestock,
 )
 from nucleo.tests.utils import (
-    crear_analisis, crear_inventario, crear_producto, crear_tienda, registrar_ventas,
+    crear_analisis, crear_inventario, crear_producto, crear_tienda, crear_usuario, registrar_ventas,
 )
 
 HOY = date(2026, 10, 1)
@@ -137,3 +139,13 @@ class ListadosTests(TestCase):
         self.nuevo(self.otra, 5, cuadrante='B2')
         b2 = next(c for c in listar_cuadrantes(tienda=self.tienda) if c['nombre'] == 'B2')
         self.assertEqual(b2['a_reponer'], 1)
+
+
+class ReposicionVistaTests(TestCase):
+    def test_aviso_en_reposicion_se_muestra_una_sola_vez(self):
+        tienda = crear_tienda()
+        gerente = crear_usuario(tienda, Usuario.Rol.GERENTE)
+        self.client.force_login(gerente)
+        resp = self.client.get(f"{reverse('reposicion')}?cuadrante=INEXISTENTE")
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "El cuadrante &#x27;INEXISTENTE&#x27; no existe.", count=1)

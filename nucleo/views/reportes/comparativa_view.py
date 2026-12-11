@@ -14,9 +14,12 @@ def _parse_fecha(s, default):
     if not s:
         return default
     try:
-        return datetime.strptime(s, '%Y-%m-%d').date()
+        fecha = datetime.strptime(s, '%Y-%m-%d').date()
     except ValueError:
         return default
+    if fecha.year < 1900:
+        return default
+    return fecha
 
 
 class ComparativaView(PermisoRequeridoMixin, TemplateView):

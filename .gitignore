@@ -15,4 +15,5 @@ logs/
 .env.local
 .env.*.local
 *.patch
-.vscodestaticfiles/
+.vscode/
+staticfiles/
