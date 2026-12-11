@@ -52,7 +52,10 @@ def listar_inventario(
     elif estado == 'ok':
         qs = qs.filter(
             Q(analisis_reposicion__promedio_venta_diario=0) |
-            Q(stock_actual__gt=F('analisis_reposicion__reorder_point'))
+            Q(
+                stock_actual__gt=F('analisis_reposicion__reorder_point'),
+                stock_actual__lte=F('analisis_reposicion__stock_maximo'),
+            )
         )
 
     # Búsqueda

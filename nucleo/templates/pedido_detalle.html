@@ -121,7 +121,7 @@
                                        class="form-control form-control-sm text-end"
                                        style="width: 90px; display: inline-block;">
                             {% else %}
-                                {{ d.cant_recibida|default:"—" }}
+                                {{ d.cant_recibida|default_if_none:"—" }}
                             {% endif %}
                         </td>
                         <td>

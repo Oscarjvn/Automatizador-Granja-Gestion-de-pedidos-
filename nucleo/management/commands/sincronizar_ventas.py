@@ -22,6 +22,10 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument(
+            '--timeout', type=int, default=120,
+            help='Tiempo de espera del POS en segundos (predeterminado: 120).'
+        )
+        parser.add_argument(
             '--fecha', type=str, default=None,
             help='Fecha a sincronizar (YYYY-MM-DD). Default: ayer.'
         )
@@ -47,6 +51,8 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options):
+        if options['timeout'] <= 0:
+            raise CommandError('--timeout debe ser mayor que cero.')
         fecha = self._parse_fecha(options['fecha'])
         sucursal = options['sucursal'] or settings.VENTAS_SUCURSAL_DEFAULT
         tienda_id = options['tienda'] or settings.VENTAS_TIENDA_DEFAULT
@@ -65,7 +71,7 @@ class Command(BaseCommand):
             raise CommandError(f"Tienda ID {tienda_id} no existe")
 
         # ---- ETAPA 1: DESCARGA ----
-        data_crudo = self._descargar(fecha, sucursal, options['saltar_descarga'])
+        data_crudo = self._descargar(fecha, sucursal, options['saltar_descarga'], options['timeout'])
 
         # ---- ETAPA 2: LIMPIEZA ----
         ventas_limpias = self._limpiar(data_crudo, fecha)
@@ -90,7 +96,7 @@ class Command(BaseCommand):
                 raise CommandError(f"Fecha inválida: {fecha_str}. Usa YYYY-MM-DD.")
         return date.today() - timedelta(days=1)
 
-    def _descargar(self, fecha, sucursal, saltar):
+    def _descargar(self, fecha, sucursal, saltar, timeout=120):
         if saltar:
             ruta = ruta_json_crudo(fecha)
             if not ruta.exists():
@@ -102,7 +108,7 @@ class Command(BaseCommand):
             return data
 
         try:
-            data = descargar_ventas(fecha, sucursal=sucursal)
+            data = descargar_ventas(fecha, sucursal=sucursal, timeout=timeout)
         except APIError as e:
             raise CommandError(f"❌ Fallo en descarga: {e}")
 

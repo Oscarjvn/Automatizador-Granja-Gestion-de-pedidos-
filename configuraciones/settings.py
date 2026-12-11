@@ -288,25 +288,3 @@ SERVER_EMAIL = DEFAULT_FROM_EMAIL
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 24
 
 SITE_URL = config('SITE_URL', default='http://localhost:8000')
-
-# --- Integración con Odoo 17 (XML-RPC) para generación de PICK en CEDIS ---
-ODOO_HABILITADO = config('ODOO_HABILITADO', default=True, cast=bool)
-ODOO_URL = config('ODOO_URL', default='http://localhost:8069')
-ODOO_DB = config('ODOO_DB', default='granja_lab_db')
-ODOO_USER = config('ODOO_USER', default='admin')
-ODOO_PASSWORD = config('ODOO_PASSWORD', default='admin')
-ODOO_CEDIS_CODE = config('ODOO_CEDIS_CODE', default='G2001')
-ODOO_TIENDA_DEFAULT = config('ODOO_TIENDA_DEFAULT', default='G3003')
-ODOO_AUTO_STOCK_INICIAL = config('ODOO_AUTO_STOCK_INICIAL', default=500.0, cast=float)
-
-# Mapeo entre códigos de sucursal POS/Tesis (ej. SUC019) y códigos de almacén en Odoo 17
-ODOO_MAPA_TIENDAS = {
-    'SUC019': 'G3003',      # Tienda Paramacay
-    'PARAMACAY': 'G3003',
-    'SUC001': 'G3000',      # Tienda Av. Bolívar
-    'BOLIVAR': 'G3000',
-    'NAGUANAGUA': 'G3001',
-    'VIVIENDAS': 'G3002',
-    'MANONGO': 'G3004',
-    'SAN DIEGO': 'G3005',
-}

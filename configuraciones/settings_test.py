@@ -36,7 +36,6 @@ CEDI_INVENTARIO_FUENTE = 'api'
 CEDI_INVENTARIO_URL = ''
 CEDI_INVENTARIO_SIMULADO = False
 CEDI_PERMITIR_DESPACHO_SIN_INVENTARIO = True
-ODOO_HABILITADO = False
 CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
 
 EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
